@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabase = createClient(
+export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_ANON_KEY
 );
@@ -40,6 +40,36 @@ export const supabaseAdapter = {
 
   async remove(id) {
     const { error } = await supabase.from(TABLE).delete().eq("id", id);
+    if (error) throw error;
+  },
+
+  // ---- Transaksi (Beli / Jual) ----
+
+  async getAllTransaksi() {
+    const { data, error } = await supabase
+      .from("transaksi")
+      .select("*")
+      .order("tanggal", { ascending: false })
+      .order("dibuatPada", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+
+  async tambahTransaksi({ barangId, jenis, jumlah, hargaSatuan, tanggal, catatan }) {
+    const { data, error } = await supabase.rpc("catat_transaksi", {
+      p_barang_id: barangId,
+      p_jenis: jenis,
+      p_jumlah: jumlah,
+      p_harga_satuan: hargaSatuan,
+      p_tanggal: tanggal,
+      p_catatan: catatan || null,
+    });
+    if (error) throw error;
+    return Array.isArray(data) ? data[0] : data;
+  },
+
+  async hapusTransaksi(id) {
+    const { error } = await supabase.rpc("hapus_transaksi", { p_id: id });
     if (error) throw error;
   },
 };

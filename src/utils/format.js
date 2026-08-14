@@ -32,3 +32,27 @@ export function formatPersen(value) {
   const rounded = Math.round(n * 10) / 10;
   return rounded.toString().replace(".", ",") + "%";
 }
+
+/**
+ * Format tanggal ISO (yyyy-mm-dd) menjadi "14 Agu 2026"
+ */
+export function formatTanggal(isoDate) {
+  if (!isoDate) return "-";
+  const d = new Date(isoDate + "T00:00:00");
+  return d.toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+/** Tanggal hari ini dalam format yyyy-mm-dd */
+export function hariIni() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Tanggal 1 di bulan berjalan, format yyyy-mm-dd */
+export function awalBulanIni() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
+}
