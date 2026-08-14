@@ -1,0 +1,1 @@
+export { supabaseAdapter as storage } from "./supabaseAdapter";

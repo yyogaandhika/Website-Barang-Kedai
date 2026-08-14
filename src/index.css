@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette: toko besi & baja — beton hangat, baja, karat, kuning K3 */
+  --color-canvas: #eae6db;
+  --color-canvas-2: #e0dccf;
+  --color-surface: #fbfaf6;
+  --color-ink: #23262b;
+  --color-ink-soft: #565b62;
+  --color-steel: #45606f;
+  --color-steel-light: #cddce2;
+  --color-rust: #b0451f;
+  --color-rust-light: #f0d9cd;
+  --color-safety: #eeab19;
+  --color-safety-dark: #9c6f0e;
+  --color-line: #d4cec0;
+  --color-good: #3c7a5d;
+  --color-bad: #b0451f;
+
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  background-image:
+    radial-gradient(var(--color-canvas-2) 1px, transparent 1px);
+  background-size: 22px 22px;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--color-safety);
+  color: var(--color-ink);
+}
+
+/* Hairline plat/scrollbar tipis */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Badge "cap stempel" */
+.stamp {
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+/* Kartu gantungan harga (price tag) */
+.tag-card {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+.tag-card::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-canvas);
+  border: 1.5px solid var(--color-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-in {
+    animation: fade-up 0.22s ease-out;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus keyboard yang jelas */
+:focus-visible {
+  outline: 2.5px solid var(--color-safety-dark);
+  outline-offset: 2px;
+}
